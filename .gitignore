@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+data/
+
+# Your own deployment config (see README "Deploy to a remote host")
+private/
+.envrc
+.direnv/
+
+# Editor and OS files
+*.swp
+.DS_Store

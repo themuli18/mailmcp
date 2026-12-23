@@ -1,0 +1,24 @@
+# Config for scripts/deploy.sh. Copy to private/deploy.conf (git-ignored) and edit.
+# This file is sourced by bash.
+
+# ssh target that runs Docker, and the repository it clones.
+DEPLOY_HOST=user@server.example.com
+DEPLOY_REPO=https://github.com/themuli18/mailmcp.git
+# DEPLOY_BRANCH=main
+
+# One entry per instance. Each needs its own directory on the host (relative to
+# the ssh user's home) and its own local port. ENV_FILE is the local file that
+# holds that instance's variables (see .env.example); it is copied to the host.
+instance_config() {
+  case "$1" in
+    default) DIR=infra/mailmcp;        HOST_PORT=2310; ENV_FILE=.env ;;
+    # family) DIR=infra/mailmcp-family; HOST_PORT=2311; ENV_FILE=.env.family ;;
+    *) return 1 ;;
+  esac
+}
+
+# Optional: keep the variables in a secrets manager instead of env files.
+# Define with_env to run the given command with the instance's variables in its
+# environment; ENV_FILE is then not used. For example, with 1Password:
+#
+# with_env() { op run --env-file="$ROOT/private/$INSTANCE.env.tpl" -- "$@"; }
