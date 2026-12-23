@@ -194,3 +194,7 @@ Node 22.13 or newer.
 - **Revoked accounts:** a revoked or expired Google grant makes the account show as *needs reconnect* in `/accounts` and `list_accounts`. The other accounts keep working.
 - **Rotating `TOKEN_ENC_KEY`:** this makes every stored Google token unreadable, so all accounts have to be reconnected.
 - **Updating:** `git pull && docker compose up -d --build`, or `scripts/deploy.sh`.
+
+## License
+
+[MIT](LICENSE)
